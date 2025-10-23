@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
@@ -10,13 +11,14 @@ public class Gun : MonoBehaviour
     [SerializeField] private float _shootForce = 20f;
     [SerializeField] private Transform _shootPoint;
     [SerializeField] private int _damage = 10;
+    [SerializeField] private AudioClip _shootSound;
     private WeaponRecoil _recoil;
     private float _maxDistanse = 100f;
     private GunAnimationConroller _animationConroller;
-
+    private BulletPool _bulletPool; 
     private void Awake()
     {
-        ///_recoil = GetComponent<WeaponRecoil>();
+        _bulletPool = GameObject.FindGameObjectsWithTag("BulletPool").First().GetComponent<BulletPool>() ?? throw new Exception("нет пула обьектов BulletPool");
         var animator = GetComponent<Animator>();
         _animationConroller = new GunAnimationConroller(animator);
         _animationConroller.PlayTakeAnimation();
@@ -26,34 +28,24 @@ public class Gun : MonoBehaviour
 
     public void Shoot()
     {   
-        Vector3 shootDirection = GetDirection();
-        SpawnBullet(shootDirection);
-        ///_recoil.ApplyRecoil();
+        SpawnBullet();
+        PlayShootSound();
+    }
+
+    private void PlayShootSound()
+    {
+        ///_shootSound
+    }
+
+    private void SpawnBullet()
+    {
+        GameObject newBullet = _bulletPool.GetFreeElements();
+        newBullet.transform.position = _shootPoint.position;
+        newBullet.transform.rotation = transform.rotation;
         
-    }
-
-    private Vector3 GetDirection()
-    {
-        Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
-        RaycastHit hit;
-        Vector3 hitPos;
-        if (Physics.Raycast(ray, out hit, _maxDistanse, 0 , QueryTriggerInteraction.Ignore))
-            hitPos = hit.point;
-        else
-            hitPos = ray.GetPoint(100f);
-
-        Vector3 shootDirection = (hitPos - _shootPoint.position).normalized;
-        return shootDirection;
-    }
-
-
-    private void SpawnBullet(Vector3 shootDirection)
-    {
-        GameObject bulletRun = Instantiate(_bullet.gameObject, _shootPoint.position, transform.rotation);
-        Bullet b = bulletRun.GetComponent<Bullet>();
+        Bullet b = newBullet.GetComponent<Bullet>();
+       
         b.Init(_damage);
-        Rigidbody rb = bulletRun.GetComponent<Rigidbody>();
-        rb.linearVelocity = shootDirection * _shootForce;
     }
 
     private void Update()
@@ -70,4 +62,6 @@ public class Gun : MonoBehaviour
            _animationConroller.PlayShootAnimation(false);
         }
     }
+
+    
 }

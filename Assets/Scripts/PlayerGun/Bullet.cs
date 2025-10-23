@@ -1,3 +1,5 @@
+using System;
+using System.Collections;
 using UnityEngine;
 
 public class Bullet : MonoBehaviour
@@ -10,12 +12,21 @@ public class Bullet : MonoBehaviour
     private Vector3 _previousPosition;
     private bool _initialized;
 
+    private void OnEnable() => ClearTrailRenderer();
+    
+
     public void Init(int damage)
     {
         _damage = damage;
         _previousPosition = transform.position;
         _initialized = true;
-        Destroy(gameObject, lifeTime);
+        StartCoroutine(ReliseForTime(lifeTime));
+    }
+
+    private IEnumerator ReliseForTime(float lifeTime)
+    {
+        yield return new WaitForSeconds(lifeTime);
+        gameObject.SetActive(false);
     }
 
     private void Update()
@@ -25,21 +36,28 @@ public class Bullet : MonoBehaviour
         Vector3 moveStep = transform.forward * speed * Time.deltaTime;
         Vector3 nextPosition = transform.position + moveStep;
 
-        // Проверка столкновения между прошлой и следующей позицией
+       
         if (Physics.Linecast(_previousPosition, nextPosition, out RaycastHit hit, ~0, QueryTriggerInteraction.Ignore))
         {
             if (hit.collider.TryGetComponent(out HP hp))
                 hp.TakeDamage(_damage);
 
             if (!hit.collider.CompareTag("View"))
-                Destroy(gameObject);
-
-            
+                gameObject.SetActive(false);
+           
             return;
         }
 
         
         transform.position = nextPosition;
         _previousPosition = transform.position;
+    }
+
+    public void ClearTrailRenderer()
+    {
+        var trailRenderer = GetComponent<TrailRenderer>();
+        trailRenderer.enabled = false;
+        trailRenderer.Clear();
+        trailRenderer.enabled = true;
     }
 }
