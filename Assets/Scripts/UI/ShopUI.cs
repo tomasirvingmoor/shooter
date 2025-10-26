@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class ShopZone : MonoBehaviour
+public class ShopUI : MonoBehaviour
 {
     [SerializeField] GameObject gunMenu;
     private bool isOpen = false;

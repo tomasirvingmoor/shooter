@@ -1,15 +1,13 @@
-using NUnit.Framework;
-using System;
 using System.Collections.Generic;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
 public class ObgectPool
 {
-    public GameObject prefab;
-    public Transform container;
-   
-    public List<GameObject> objects;
+    private GameObject prefab;
+    private Transform container;
+
+    private List<GameObject> objects;
     
     public ObgectPool(GameObject prefab, Transform conteiner, int count)
     {

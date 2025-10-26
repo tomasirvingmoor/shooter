@@ -1,4 +1,3 @@
-using System;
 using System.Collections;
 using UnityEngine;
 
@@ -39,8 +38,11 @@ public class Bullet : MonoBehaviour
        
         if (Physics.Linecast(_previousPosition, nextPosition, out RaycastHit hit, ~0, QueryTriggerInteraction.Ignore))
         {
-            if (hit.collider.TryGetComponent(out HP hp))
+            if (hit.collider.TryGetComponent(out EnemyHP hp))
                 hp.TakeDamage(_damage);
+
+            if (hit.collider.TryGetComponent(out PlayerHP php))
+                php.TakeDamage(_damage);
 
             if (!hit.collider.CompareTag("View"))
                 gameObject.SetActive(false);

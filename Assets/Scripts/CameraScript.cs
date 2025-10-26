@@ -6,13 +6,13 @@ public class CameraScript : MonoBehaviour
     private float _xRotation = 0f;
 
     [SerializeField] private Transform _playerBody;
-    [SerializeField] private Vector3 _localOffset = new Vector3(0f, 1.8f, 0f);  // Смещение относительно игрока
+    [SerializeField] private Vector3 _localOffset = new Vector3(0f, 1.8f, 0f);
     private Vector3 _initialLocalPosition;
 
     void Start()
     {
         Cursor.lockState = CursorLockMode.Locked;
-        _initialLocalPosition = transform.localPosition;  // Запомним, как камера стоит относительно тела
+        _initialLocalPosition = transform.localPosition;
     }
 
     void LateUpdate()
@@ -35,7 +35,7 @@ public class CameraScript : MonoBehaviour
 
     private void FixCameraPosition()
     {
-        // Обеспечиваем, что камера всегда находится в правильном offset-месте относительно тела
+        
         transform.localPosition = _initialLocalPosition + _localOffset;
     }
 }

@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class ViewCollider : MonoBehaviour
+public class EnemyViewCollider : MonoBehaviour
 {
     private Transform _playerPosition;
     public Transform PlayerPosition => _playerPosition;

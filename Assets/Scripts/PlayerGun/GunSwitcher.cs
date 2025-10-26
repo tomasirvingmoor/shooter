@@ -4,17 +4,18 @@ public class GunSwitcher : MonoBehaviour
 {
     [SerializeField] private Transform _gunHolder;
     [SerializeField] private GameObject[] _gunPrefabs;
-
     private GameObject _currentGunObject;
-    private Gun _gun;
     private int _currentGunIndex = 0;
+    private EventBus _eventBus;
 
-    void Start()
+    private void Start()
     {
+        _eventBus = GameObject.FindGameObjectWithTag("EventBus").GetComponent<EventBus>();
+        _eventBus.BuyGun += ReplaceGun;
         EqiupGun(0);
     }
 
-    void EqiupGun(int index)
+    private void EqiupGun(int index)
     {
         if (index < 0 || index >= _gunPrefabs.Length)
             return;
@@ -24,7 +25,6 @@ public class GunSwitcher : MonoBehaviour
         if (_currentGunObject != null)
             Destroy(_currentGunObject);
         _currentGunObject = Instantiate(_gunPrefabs[index], _gunHolder.position, _gunHolder.rotation, _gunHolder);
-        _gun = _currentGunObject.GetComponent<Gun>();
         _currentGunIndex = index;
     }
 
@@ -33,7 +33,7 @@ public class GunSwitcher : MonoBehaviour
     private void EquipPreviousGun() => EqiupGun(_currentGunIndex - 1);
 
 
-    void Update()
+    private void Update()
     {
         HandleInput();
     }
@@ -57,7 +57,11 @@ public class GunSwitcher : MonoBehaviour
         }
     }
 
-    
+    private void OnDisable()
+    {
+        _eventBus.BuyGun -= ReplaceGun;
+    }
 }
+
 
 
