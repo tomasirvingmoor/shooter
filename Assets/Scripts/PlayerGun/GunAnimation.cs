@@ -1,10 +1,10 @@
 using UnityEngine;
 
-public class GunAnimationConroller
+public class GunAnimation
 {
     private Animator _animator;
 
-    public GunAnimationConroller(Animator animator)
+    public GunAnimation(Animator animator)
     {
         _animator = animator;
     }

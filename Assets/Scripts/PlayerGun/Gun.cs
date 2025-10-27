@@ -11,7 +11,7 @@ public class Gun : MonoBehaviour
     [SerializeField ] private AudioClip _shootSound;
     private float _reloadTimer = 0.1f;
     private AudioSource _shootSource;
-    private GunAnimationConroller _animationConroller;
+    private GunAnimation _animationConroller;
     private BulletPool _bulletPool; 
 
     private void Awake()
@@ -19,7 +19,7 @@ public class Gun : MonoBehaviour
         _shootSource = GetComponent<AudioSource>();
         _bulletPool = GameObject.FindGameObjectWithTag("BulletPool").GetComponent<BulletPool>() ?? throw new Exception("нет пула обьектов BulletPool");
         var animator = GetComponent<Animator>();
-        _animationConroller = new GunAnimationConroller(animator);
+        _animationConroller = new GunAnimation(animator);
         _animationConroller.PlayTakeAnimation();
     }
 

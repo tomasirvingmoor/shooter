@@ -11,39 +11,46 @@ public class GunShopMenu : MonoBehaviour
     [SerializeField] private int _gunPrice = 500;
     private EventBus _eventBus;
 
-    
-    void Start()
+    private void OnEnable()
     {
         _eventBus = GameObject.FindGameObjectWithTag("EventBus").GetComponent<EventBus>();
+        _eventBus.ApproveBuyGun += BuyGun;
     }
 
     public void BuyAug()
-    {    
-        _eventBus?.BuyGun?.Invoke(_AugPrefab);
-        _eventBus?.RemoveCoins?.Invoke(_gunPrice);
+    {
+        _eventBus?.RequestBuyGun(_gunPrice, _AugPrefab);
     }
 
     public void BuyAK()
     {
-        _eventBus?.BuyGun?.Invoke(_AKPrefab);
-        _eventBus?.RemoveCoins?.Invoke(_gunPrice);
+        _eventBus?.RequestBuyGun(_gunPrice, _AKPrefab);
     }
 
     public void BuyG36C()
     {
-        _eventBus?.BuyGun?.Invoke(_G36CPrefab);
-        _eventBus?.RemoveCoins?.Invoke(_gunPrice);
+        _eventBus?.RequestBuyGun(_gunPrice, _G36CPrefab);
     }
 
     public void BuyP90C() 
     {
-        _eventBus?.BuyGun?.Invoke(_P90Prefab);
-        _eventBus?.RemoveCoins?.Invoke(_gunPrice);
+        _eventBus?.RequestBuyGun(_gunPrice, _P90Prefab);
     }
 
     public void BuyVector()
     {
-        _eventBus?.BuyGun?.Invoke(_VectorPrefab);
+        _eventBus?.RequestBuyGun(_gunPrice, _VectorPrefab);
+    }
+
+    public void BuyGun(GameObject instanse)
+    {
+        _eventBus?.BuyGun?.Invoke(instanse);
         _eventBus?.RemoveCoins?.Invoke(_gunPrice);
+    }
+
+    private void OnDisable()
+    {
+        _eventBus.ApproveBuyGun -= BuyGun;
+        _eventBus = null;
     }
 }

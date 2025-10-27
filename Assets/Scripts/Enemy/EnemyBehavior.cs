@@ -3,17 +3,15 @@ using UnityEngine;
 
 public class EnemyBehavior : MonoBehaviour
 {
-    [SerializeField] Transform[] wayPonts;
+    [SerializeField] private Transform[] _wayPoints;
     [SerializeField] private float _waypointRange = 0.5f;   
     private EnemyStates _currentStates;
-    private int wayPontIndex = 0;
-    public EnemyAnimation EnemyAnimation;
-    public EnemyMovement EnemyMovement;
-    public EnemyCombat EnemyCombat;
-
-    
-    private float _distanseToWaypoint => Vector3.Distance(transform.position, wayPonts[Math.Max(0, wayPontIndex - 1)].transform.position);
-    public bool CanTouchWaypoint => _distanseToWaypoint <= _waypointRange;
+    private int _currentWayPointIndex = 0;
+    public EnemyAnimation EnemyAnimation { get; private set; }
+    public EnemyMovement EnemyMovement { get; private set; }
+    public EnemyCombat EnemyCombat { get; private set; } 
+    private float _distanseToNextWaypoint => Vector3.Distance(transform.position, _wayPoints[Math.Max(0, _currentWayPointIndex - 1)].transform.position);
+    public bool CanTouchWaypoint => _distanseToNextWaypoint <= _waypointRange;
 
     private Transform target;
 
@@ -51,11 +49,11 @@ public class EnemyBehavior : MonoBehaviour
 
     public void SetWayPointPosition()
     {
-        if (wayPontIndex > wayPonts.Length - 1)
-            wayPontIndex = 0;
-        target = wayPonts[wayPontIndex];
+        if (_currentWayPointIndex > _wayPoints.Length - 1)
+            _currentWayPointIndex = 0;
+        target = _wayPoints[_currentWayPointIndex];
 
-        wayPontIndex++;
+        _currentWayPointIndex++;
     }
     public void ChangeState(EnemyStates state)
     { 

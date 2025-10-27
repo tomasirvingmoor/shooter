@@ -8,12 +8,13 @@ public class Wallet : MonoBehaviour
     private EventBus _eventBus;
     
 
-    private void Start()
+    private void OnEnable()
     {
         _eventBus = GameObject.FindGameObjectWithTag("EventBus").GetComponent<EventBus>();
         _eventBus.OnKillEnemy += AddCoins;
         _eventBus.RemoveCoins += RemoveCoins;
         _eventBus.AddCoins += AddCoins;
+        _eventBus.RequestBuyGun += RequestHendler;
     }
 
     private void AddCoins(int amount)
@@ -33,10 +34,21 @@ public class Wallet : MonoBehaviour
         _eventBus?.UpdateCoin?.Invoke(_currrentCoins);
     }
 
+    public bool CanRemoveCoins(int amount) => _currrentCoins >= amount;
+
+    private void RequestHendler(int price, GameObject gun)
+    {
+        if (CanRemoveCoins(price))
+        {
+            _eventBus?.ApproveBuyGun?.Invoke(gun);
+        }
+    }
+
     private void OnDisable()
     {
         _eventBus.OnKillEnemy -= AddCoins;
         _eventBus.RemoveCoins -= RemoveCoins;
         _eventBus.AddCoins -= AddCoins;
+        _eventBus.RequestBuyGun -= RequestHendler;
     }
 }

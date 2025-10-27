@@ -3,8 +3,8 @@ using UnityEngine;
 
 public class Bullet : MonoBehaviour
 {
-    [SerializeField] private float speed = 200f;
-    [SerializeField] private float lifeTime = 5f;
+    [SerializeField] private float _speed = 200f;
+    [SerializeField] private float _lifeTime = 5f;
     
     private int _damage;
 
@@ -19,7 +19,7 @@ public class Bullet : MonoBehaviour
         _damage = damage;
         _previousPosition = transform.position;
         _initialized = true;
-        StartCoroutine(ReliseForTime(lifeTime));
+        StartCoroutine(ReliseForTime(_lifeTime));
     }
 
     private IEnumerator ReliseForTime(float lifeTime)
@@ -32,7 +32,7 @@ public class Bullet : MonoBehaviour
     {
         if (!_initialized) return;
 
-        Vector3 moveStep = transform.forward * speed * Time.deltaTime;
+        Vector3 moveStep = transform.forward * _speed * Time.deltaTime;
         Vector3 nextPosition = transform.position + moveStep;
 
        
